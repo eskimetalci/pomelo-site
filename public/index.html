@@ -1,93 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Pomelo – Focus & Task Management</title>
-    <meta name="description" content="Pomelo is a focus and task management app designed to help you work with intention."/>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            background: #fafafa;
-            color: #1a1a1a;
-            padding: 64px 24px;
-            max-width: 640px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-        .header { text-align: center; margin-bottom: 56px; }
-        .app-name { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.5px; }
-        .tagline { color: #666; font-size: 1rem; margin-top: 8px; }
-        h2 {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #999;
-            margin-bottom: 12px;
-        }
-        section { margin-bottom: 40px; }
-        p { color: #444; font-size: 0.95rem; }
-        .features {
-            color: #444;
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
-        .links { display: flex; gap: 12px; flex-wrap: wrap; }
-        .links a {
-            text-decoration: none;
-            color: #1a1a1a;
-            font-size: 0.9rem;
-            border: 1px solid #ddd;
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: background 0.15s;
-        }
-        .links a:hover { background: #f0f0f0; }
-        footer { margin-top: 64px; font-size: 0.8rem; color: #bbb; text-align: center; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomelo by Meloflow – Day planner and focus timer</title>
+  <meta name="description" content="Pomelo puts your tasks, your time blocks and a focus timer in one calm place. Plan the day on a dial, sort it on a matrix, and start the timer on a task. No account, no tracking." />
+  <link rel="canonical" href="https://pomelo.meloflow.dev/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1a0b0e" />
+  <meta name="apple-itunes-app" content="app-id=6766460904" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pomelo.meloflow.dev/" />
+  <meta property="og:title" content="Pomelo – plan the day, then actually do it" />
+  <meta property="og:description" content="Tasks, time blocks and a focus timer in one calm place. No account, no tracking." />
+  <meta property="og:image" content="https://pomelo.meloflow.dev/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/fonts/DMSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="/site.css" />
 </head>
 <body>
-<div class="header">
-    <div class="app-name">Pomelo</div>
-    <p class="tagline">Focus & Task Management</p>
+
+<!-- nav -->
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/img/icon-256.png" alt="" width="32" height="32" />
+      <b>Pomelo</b><span>by Meloflow</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="/pitch">The Pitch</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6766460904">Get Pomelo</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<!-- /nav -->
+
+<header class="hero dark">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">Day planner &amp; focus timer</p>
+      <h1>Plan the day.<br><em>Then actually do it.</em></h1>
+      <p class="lead">Pomelo puts your tasks, your time blocks and a focus timer in one calm place. Made for busy, easily distracted minds.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6766460904">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a1 1 0 0 1 1 1v10.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V3a1 1 0 0 1 1-1Zm-8 17a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+          App Store, iPhone &amp; iPad
+        </a>
+        <a class="btn btn-ghost" href="#android">Android: join the test</a>
+      </div>
+      <p class="note">Free to download. No account. No ads. No tracking.</p>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img class="p1" src="/img/blocks-phone.webp" alt="" />
+      <img class="p2" src="/img/focus-phone.webp" alt="" />
+      <img class="p3" src="/img/matrix-phone.webp" alt="" />
+    </div>
+  </div>
+</header>
+
+<div class="works">
+  <div class="wrap">
+    <p>Brings in your tasks from</p>
+    <span class="chip">Todoist</span>
+    <span class="chip">Trello</span>
+    <span class="chip">Microsoft To Do</span>
+    <span class="chip">GitHub</span>
+    <span class="chip">Apple Reminders</span>
+    <span class="chip">Your calendar</span>
+  </div>
 </div>
 
-<section>
-    <h2>About</h2>
-    <p>
-        Pomelo is a personal productivity app that combines a Pomodoro timer with
-        task management. It's designed for people who want to work with intention:
-        capture tasks, prioritise them, and stay focused one session at a time.
-    </p>
-</section>
-
-<section>
-    <h2>Features</h2>
-    <p class="features">
-        Pomodoro timer with focus and break cycles &middot;
-        Automatic time logging per session &middot;
-        Task inbox with Eisenhower prioritisation &middot;
-        Today and Tomorrow planning views &middot;
-        Reminders and Calendar integration (iOS) &middot;
-        Fully offline, no account required
-    </p>
-</section>
-
-<section>
-    <h2>Links</h2>
-    <div class="links">
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
+<!-- Blocks: the dial -->
+<section class="feature" id="plan">
+  <div class="wrap row">
+    <div class="text reveal">
+      <p class="eyebrow">Time blocks</p>
+      <h2>Draw your day<br>on a dial.</h2>
+      <p class="lead">Drag a finger around the clock to block out time for a task. Events from your calendar are already there, so you plan around real days.</p>
+      <ul class="bullets">
+        <li>A dial or a sheet, whichever you think in</li>
+        <li>See how much of the day is still free</li>
+        <li>Repeating tasks find their own place</li>
+      </ul>
     </div>
+    <div class="dial-wrap reveal">
+      <svg id="dial" viewBox="-230 -230 460 460" role="img" aria-label="A day dial with time blocks">
+        <circle r="150" fill="none" stroke="#efdccf" stroke-width="44" />
+        <g id="ticks"></g>
+        <g id="blocks"></g>
+        <line id="now" x1="0" y1="-118" x2="0" y2="-186" stroke="#e5533d" stroke-width="3" stroke-linecap="round" />
+        <text x="0" y="-14" text-anchor="middle" font-size="15" fill="#6b5550">11:00–11:50</text>
+        <text x="0" y="14" text-anchor="middle" font-size="21" font-weight="600" fill="#2a1a17">Project proposal</text>
+        <text x="0" y="40" text-anchor="middle" font-size="15" fill="#6b5550">50m</text>
+      </svg>
+    </div>
+  </div>
 </section>
 
-<section>
-    <h2>Contact</h2>
-    <p>Questions or feedback? <a href="mailto:support@pomelo.meloflow.dev">support@pomelo.meloflow.dev</a></p>
+<!-- Matrix -->
+<section class="feature" style="padding-top:0">
+  <div class="wrap row flip">
+    <div class="text reveal">
+      <p class="eyebrow">Priority matrix</p>
+      <h2>Know what<br>to do first.</h2>
+      <p class="lead">Mark a task urgent, important, or both. Pomelo sorts them into four piles, so "urgent" and "important" stop being one long list.</p>
+      <div class="matrix" aria-label="Example matrix">
+        <div class="q do"><b>Do first <i>3</i></b><div>Finish the proposal</div><div>Call the dentist</div><div>Book the flights</div></div>
+        <div class="q sc"><b>Schedule <i>2</i></b><div>Write the client report</div><div>Update the budget</div></div>
+        <div class="q de"><b>Delegate <i>2</i></b><div>Reply to Maya</div><div>Weekly review</div></div>
+        <div class="q el"><b>Eliminate <i>0</i></b><div style="opacity:.6">Drop tasks here</div></div>
+      </div>
+    </div>
+    <div class="reveal"><img class="shot" src="/img/today-phone.webp" alt="Pomelo's Today page with the day's tasks" loading="lazy" /></div>
+  </div>
 </section>
 
-<footer>&copy; 2026 Aydin G&uuml;ven. All rights reserved.</footer>
+<!-- Focus -->
+<section class="feature dark" id="focus">
+  <div class="wrap row">
+    <div class="reveal"><img class="shot" src="/img/focus-phone.webp" alt="Pomelo's focus timer at 25:00" loading="lazy" /></div>
+    <div class="text reveal">
+      <p class="eyebrow">Focus timer</p>
+      <h2>One task.<br>One timer.</h2>
+      <p class="lead">Start a Pomodoro, or an open timer that counts up, right on the task. Pomelo logs the time for you, and a Live Activity keeps it on your Lock Screen.</p>
+      <div class="timer-demo night-card">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#26313e" stroke-width="9" />
+          <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#1f9bf1" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+        </svg>
+        <div>
+          <div class="t" id="clock">25:00</div>
+          <h4>Finish the project proposal</h4>
+          <small>Focus · 2 of 4</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="feature dark" id="stats" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px">
+      <p class="eyebrow">Stats</p>
+      <h2>See when you focus best.</h2>
+      <p class="lead">Your best hours, where your time goes, and how long tasks really take compared with your plan.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="night-card reveal">
+        <h4>Your best hour is 09:00</h4>
+        <small>Focus by weekday and hour</small>
+        <div class="heat" id="heat"></div>
+        <div class="heat-axis"><span></span><span>00</span><span>06</span><span>12</span><span>18</span></div>
+      </div>
+      <div class="night-card reveal">
+        <h4>Most of your focus went to Schedule</h4>
+        <small>Focus per week, by matrix quadrant</small>
+        <div class="bars" id="bars"></div>
+        <div class="bar-labels" id="barLabels"></div>
+        <div class="legend">
+          <span style="--c:var(--do-first)">Do first</span>
+          <span style="--c:var(--schedule)">Schedule</span>
+          <span style="--c:var(--delegate)">Delegate</span>
+        </div>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi reveal"><b data-count="38" data-suffix="h">0h</b><span>focused this month</span></div>
+      <div class="kpi reveal"><b data-count="2.1" data-suffix="×" data-dec="1">0×</b><span>how long tasks take against the plan</span></div>
+      <div class="kpi reveal"><b data-count="112">0</b><span>focus sessions finished</span></div>
+    </div>
+    <p style="margin-top:18px;font-size:13px;color:var(--ink-mute)">Sample data. Your own stats stay on your phone.</p>
+  </div>
+</section>
+
+<!-- Zones -->
+<section class="zones">
+  <div class="wrap zones-grid">
+    <div class="reveal">
+      <p class="eyebrow">Zones <span class="beta">Beta</span></p>
+      <h2>Your tasks,<br>as a little city.</h2>
+      <p class="lead">Each part of your life gets its own land: work, chores, health, friends. Tap one to walk in and see what's waiting there. In dark mode, it's night and the lights come on.</p>
+      <p class="small-note">Zones is new and still in beta, like its tab in the app. It keeps changing as people use it.</p>
+    </div>
+    <img class="reveal" src="/img/ipad-zones.webp" alt="Pomelo's Zones on iPad: a small voxel city with a land for each part of life" loading="lazy" />
+  </div>
+</section>
+
+<!-- More -->
+<section class="more">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px">
+      <p class="eyebrow">And more</p>
+      <h2>Small things that keep you going.</h2>
+      <p class="lead">Goals with progress rings, tasks that repeat on their own, and ten color palettes in light and dark, in eight languages.</p>
+    </div>
+    <div class="pair">
+      <img class="card-shot reveal" src="/img/goals.webp" alt="Big goals, small steps: goals with progress rings" loading="lazy" />
+      <img class="card-shot reveal" src="/img/repeat.webp" alt="Plan it once, it comes back: repeating tasks" loading="lazy" />
+      <img class="card-shot reveal" src="/img/themes.webp" alt="Make it yours: ten color palettes, light and dark" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px">
+      <p class="eyebrow">Private by design</p>
+      <h2>Your plan stays on your phone.</h2>
+      <p class="lead">Pomelo has no account and no server of its own. Your tasks live on your device and only leave it if you connect a service like Todoist or Trello.</p>
+    </div>
+    <div class="cards3">
+      <div class="card reveal">
+        <div class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>No account</h3><p>Open the app and start. There's nothing to sign up for.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>On-device smarts</h3><p>On iPhones with Apple Intelligence, suggestions and brain dumps run on the phone. Your words never leave it.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><path d="M3 3l18 18"/></svg></div>
+        <h3>No tracking</h3><p>No ads, no analytics, no advertising IDs. Just anonymous crash reports. <a href="/privacy">Read the policy</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery dark">
+  <div class="wrap reveal">
+    <p class="eyebrow">A closer look</p>
+    <h2>Everything in one place.</h2>
+  </div>
+  <div class="strip" tabindex="0" aria-label="Screenshots">
+    <img src="/img/focus.webp" alt="One task. One timer." loading="lazy" />
+    <img src="/img/blocks.webp" alt="Plan on a dial." loading="lazy" />
+    <img src="/img/matrix.webp" alt="Sort in the matrix." loading="lazy" />
+    <img src="/img/today.webp" alt="Today at a glance." loading="lazy" />
+    <img src="/img/zones.webp" alt="Zones (beta): your tasks, as a little city." loading="lazy" />
+    <img src="/img/zone.webp" alt="Walk into a zone." loading="lazy" />
+    <img src="/img/stats.webp" alt="See when you focus best." loading="lazy" />
+    <img src="/img/goals.webp" alt="Goals." loading="lazy" />
+    <img src="/img/repeat.webp" alt="Repeating tasks." loading="lazy" />
+    <img src="/img/themes.webp" alt="Make it yours." loading="lazy" />
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta dark" id="android">
+  <div class="wrap reveal">
+    <img src="/img/icon-256.png" alt="" width="88" height="88" style="margin:0 auto 26px;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)" />
+    <h2>Start with today.</h2>
+    <p class="lead">Pomelo is free while it's new. Install it before pricing starts in January and Pro stays yours. <a href="/pricing" style="color:var(--ink)">See pricing</a></p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6766460904">Get it on the App Store</a>
+      <a class="btn btn-ghost" href="https://groups.google.com/g/pomelo-testers">Android: join the test</a>
+    </div>
+    <p style="margin-top:18px;font-size:14px;color:var(--ink-mute)">Android is in a closed test on Google Play. Join the group, then opt in at <a href="https://play.google.com/apps/testing/com.meloflow.pomelo" style="color:var(--ink-soft)">play.google.com/apps/testing</a>.</p>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="/img/icon-256.png" alt="" width="32" height="32" /><b>Pomelo</b><span>by Meloflow</span></a>
+      <p>A day planner and focus timer for busy, easily distracted minds.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Pomelo</h5>
+      <a href="/pitch">The Pitch</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/faq">FAQ</a>
+    </div>
+    <div class="foot-col">
+      <h5>Help</h5>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="mailto:support@pomelo.meloflow.dev">support@pomelo.meloflow.dev</a>
+    </div>
+    <div class="foot-col">
+      <h5>Get it</h5>
+      <a href="https://apps.apple.com/app/id6766460904">App Store</a>
+      <a href="https://groups.google.com/g/pomelo-testers">Android test</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">© 2026 Meloflow</div>
+</footer>
+<!-- /footer -->
+
+<script src="/site.js" defer></script>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Day dial: 24h ticks and blocks, 0 at the top like the app.
+  const svgNS = "http://www.w3.org/2000/svg";
+  const ticks = document.getElementById("ticks");
+  for (let h = 0; h < 24; h++) {
+    const a = (h / 24) * 2 * Math.PI - Math.PI / 2;
+    const r1 = 182, r2 = h % 6 === 0 ? 196 : 190;
+    const l = document.createElementNS(svgNS, "line");
+    l.setAttribute("x1", Math.cos(a) * r1); l.setAttribute("y1", Math.sin(a) * r1);
+    l.setAttribute("x2", Math.cos(a) * r2); l.setAttribute("y2", Math.sin(a) * r2);
+    l.setAttribute("stroke", "#c9a99b"); l.setAttribute("stroke-width", h % 6 === 0 ? 2.5 : 1.5);
+    ticks.appendChild(l);
+    if (h % 6 === 0) {
+      const t = document.createElementNS(svgNS, "text");
+      t.setAttribute("x", Math.cos(a) * 212); t.setAttribute("y", Math.sin(a) * 212 + 5);
+      t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "14"); t.setAttribute("fill", "#a68f88");
+      t.textContent = h; ticks.appendChild(t);
+    }
+  }
+  const arc = (from, to) => {
+    const r = 150, a0 = (from / 24) * 2 * Math.PI - Math.PI / 2, a1 = (to / 24) * 2 * Math.PI - Math.PI / 2;
+    const large = to - from > 12 ? 1 : 0;
+    return `M ${Math.cos(a0) * r} ${Math.sin(a0) * r} A ${r} ${r} 0 ${large} 1 ${Math.cos(a1) * r} ${Math.sin(a1) * r}`;
+  };
+  const blocks = [[9, 9.25, "#8fc6f2"], [11, 11.83, "#1f9bf1"], [12.5, 13, "#f26a4f"], [14, 15.25, "#1f9bf1"], [16, 16.5, "#1f9bf1"]];
+  const g = document.getElementById("blocks");
+  const paths = blocks.map(([f, t, c]) => {
+    const p = document.createElementNS(svgNS, "path");
+    p.setAttribute("d", arc(f, t)); p.setAttribute("fill", "none"); p.setAttribute("stroke", c);
+    p.setAttribute("stroke-width", 44);
+    const len = 2 * Math.PI * 150 * ((t - f) / 24);
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = reduce ? 0 : len;
+    p.style.transition = "stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)";
+    g.appendChild(p); return p;
+  });
+  document.getElementById("now").setAttribute("transform", `rotate(${(10.6 / 24) * 360})`);
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    paths.forEach((p, i) => setTimeout(() => (p.style.strokeDashoffset = 0), 150 + i * 180));
+    o.disconnect();
+  }, { threshold: 0.3 }).observe(document.getElementById("dial"));
+
+  // Focus ring that counts down while it's on screen.
+  const ring = document.getElementById("ring"), clock = document.getElementById("clock");
+  let secs = 25 * 60, timer = null;
+  const tick = () => {
+    secs = secs <= 0 ? 25 * 60 : secs - 1;
+    clock.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
+    ring.setAttribute("stroke-dashoffset", 314.16 * (1 - secs / 1500));
+  };
+  if (!reduce) new IntersectionObserver((es) => {
+    if (es[0].isIntersecting) { if (!timer) timer = setInterval(tick, 1000); }
+    else { clearInterval(timer); timer = null; }
+  }).observe(clock);
+
+  // Heatmap: weekday x hour, sample data.
+  const heat = document.getElementById("heat");
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const cells = [];
+  ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((d, di) => {
+    const lab = document.createElement("em"); lab.textContent = d; heat.appendChild(lab);
+    for (let h = 0; h < 24; h++) {
+      const weekday = di < 5;
+      let v = 0;
+      if (weekday && (h === 9 || h === 10)) v = 0.55 + rnd() * 0.45;
+      else if (weekday && h >= 14 && h <= 16) v = 0.25 + rnd() * 0.45;
+      else if (weekday && (h === 11 || h === 13 || h === 17)) v = rnd() * 0.35;
+      else if (!weekday && h >= 10 && h <= 12) v = rnd() * 0.3;
+      if (rnd() < 0.15) v *= 0.3;
+      const c = document.createElement("span"); heat.appendChild(c); cells.push([c, v]);
+    }
+  });
+  const shade = (v) => (v < 0.05 ? "#26313e" : `rgba(31,155,241,${0.25 + v * 0.75})`);
+
+  // Stacked bars per week, hours by quadrant.
+  const weeks = [["Oct 26", 0.4, 1.1, 0.2], ["Nov 2", 0.9, 1.6, 0.3], ["Nov 9", 0.6, 2.2, 0.4], ["Nov 16", 1.4, 2.0, 0.2], ["Nov 23", 1.1, 2.6, 0.5]];
+  const max = 4.5, bars = document.getElementById("bars"), labels = document.getElementById("barLabels");
+  const barEls = weeks.map(([w, a, b, c]) => {
+    const bar = document.createElement("div"); bar.className = "bar";
+    [[a, "var(--do-first)"], [b, "var(--schedule)"], [c, "var(--delegate)"]].forEach(([v, col]) => {
+      const i = document.createElement("i"); i.style.flex = v; i.style.background = col; bar.appendChild(i);
+    });
+    bars.appendChild(bar);
+    const l = document.createElement("span"); l.textContent = w; labels.appendChild(l);
+    return [bar, ((a + b + c) / max) * 100];
+  });
+
+  const counters = document.querySelectorAll("[data-count]");
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    cells.forEach(([c, v], i) => setTimeout(() => (c.style.background = shade(v)), reduce ? 0 : i * 4));
+    barEls.forEach(([b, h], i) => setTimeout(() => (b.style.height = h + "%"), reduce ? 0 : 200 + i * 120));
+    counters.forEach((el) => {
+      const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || "";
+      if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = (to * e).toFixed(dec) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    o.disconnect();
+  }, { threshold: 0.2 }).observe(document.getElementById("stats"));
+})();
+</script>
 </body>
 </html>
