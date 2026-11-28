@@ -1,93 +1,623 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Pomelo – Focus & Task Management</title>
-    <meta name="description" content="Pomelo is a focus and task management app designed to help you work with intention."/>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            background: #fafafa;
-            color: #1a1a1a;
-            padding: 64px 24px;
-            max-width: 640px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-        .header { text-align: center; margin-bottom: 56px; }
-        .app-name { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.5px; }
-        .tagline { color: #666; font-size: 1rem; margin-top: 8px; }
-        h2 {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #999;
-            margin-bottom: 12px;
-        }
-        section { margin-bottom: 40px; }
-        p { color: #444; font-size: 0.95rem; }
-        .features {
-            color: #444;
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
-        .links { display: flex; gap: 12px; flex-wrap: wrap; }
-        .links a {
-            text-decoration: none;
-            color: #1a1a1a;
-            font-size: 0.9rem;
-            border: 1px solid #ddd;
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: background 0.15s;
-        }
-        .links a:hover { background: #f0f0f0; }
-        footer { margin-top: 64px; font-size: 0.8rem; color: #bbb; text-align: center; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomelo by Meloflow – Day planner and focus timer</title>
+  <meta name="description" content="Pomelo puts your tasks, your time blocks and a focus timer in one calm place. Plan the day on a dial, sort it on a matrix, and start the timer on a task. No account, no tracking." />
+  <link rel="canonical" href="https://pomelo.meloflow.dev/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1a0b0e" />
+  <meta name="apple-itunes-app" content="app-id=6766460904" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pomelo.meloflow.dev/" />
+  <meta property="og:title" content="Pomelo – plan the day, then actually do it" />
+  <meta property="og:description" content="Tasks, time blocks and a focus timer in one calm place. No account, no tracking." />
+  <meta property="og:image" content="https://pomelo.meloflow.dev/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/fonts/DMSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+  <style>
+    @font-face { font-family: "DM Sans"; src: url(/fonts/DMSans-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "DM Sans"; src: url(/fonts/DMSans-Medium.ttf) format("truetype"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "DM Sans"; src: url(/fonts/DMSans-SemiBold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+
+    :root {
+      --cherry-0: #120709;
+      --cherry-1: #1a0b0e;
+      --cherry-2: #2c0f15;
+      --cherry-3: #4a1520;
+      --ink: #f7efe9;
+      --ink-soft: #d9c7bf;
+      --ink-mute: #a68f88;
+      --cream: #fff4ea;
+      --cream-2: #fbe6d6;
+      --pomelo: #e5533d;
+      --pomelo-2: #f26a4f;
+      --blue: #1f9bf1;
+      --night: #151c26;
+      --text: #2a1a17;
+      --text-soft: #6b5550;
+      --do-first: #e0475c;
+      --schedule: #1f7fd1;
+      --delegate: #f2c230;
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pomelo); margin: 0 0 12px; }
+    .dark .eyebrow { color: var(--pomelo-2); }
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; }
+    .lead { font-size: clamp(17px, 1.6vw, 19px); color: var(--text-soft); margin: 16px 0 0; max-width: 34em; }
+
+    /* ---------- nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(26, 11, 14, .84);
+      backdrop-filter: saturate(140%) blur(14px);
+      -webkit-backdrop-filter: saturate(140%) blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand b { font-weight: 600; font-size: 18px; }
+    .brand span { color: var(--ink-mute); font-size: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 15px; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 16px;
+      text-decoration: none; transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary, .nav-links a.btn-primary { background: var(--pomelo); color: #fff; }
+    .btn-primary:hover { background: var(--pomelo-2); }
+    .btn-ghost { color: var(--ink); border: 1px solid rgba(255,255,255,.22); }
+    .btn-ghost:hover { background: rgba(255,255,255,.06); }
+    .btn-sm { padding: 9px 16px; font-size: 14px; }
+    .btn svg { width: 18px; height: 18px; }
+
+    /* ---------- hero ---------- */
+    .dark { background: radial-gradient(120% 80% at 70% 0%, var(--cherry-3) 0%, var(--cherry-2) 35%, var(--cherry-1) 70%, var(--cherry-0) 100%); color: var(--ink); }
+    .dark .lead { color: var(--ink-soft); }
+    .hero { padding: 72px 0 0; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+    .hero h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.035em; }
+    .hero h1 em { font-style: normal; color: var(--pomelo-2); }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero .note { margin-top: 18px; font-size: 14px; color: var(--ink-mute); }
+    .fan { position: relative; height: 600px; }
+    .fan img {
+      position: absolute; bottom: -40px; width: 300px;
+      filter: drop-shadow(0 30px 40px rgba(0,0,0,.55));
+    }
+    .fan .p1 { left: 0; transform: rotate(-8deg) translateY(30px); }
+    .fan .p2 { left: 50%; margin-left: -150px; z-index: 2; bottom: -10px; }
+    .fan .p3 { right: 0; transform: rotate(8deg) translateY(30px); }
+
+    /* ---------- works with ---------- */
+    .works { padding: 28px 0 34px; border-top: 1px solid rgba(255,255,255,.07); background: var(--cherry-0); color: var(--ink-mute); }
+    .works .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; justify-content: center; }
+    .works p { margin: 0 8px 0 0; font-size: 14px; }
+    .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); color: var(--ink-soft); font-size: 14px; font-weight: 500; }
+
+    /* ---------- feature rows ---------- */
+    section.feature { padding: 110px 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .row.flip .text { order: 2; }
+    .shot {
+      max-width: 330px; margin: 0 auto;
+      filter: drop-shadow(0 30px 40px rgba(60,20,20,.35));
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+      mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+    }
+    .dark .shot { filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+    .bullets { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+    .bullets li { display: flex; gap: 12px; color: var(--text-soft); }
+    .bullets li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 9px; border-radius: 50%; background: var(--pomelo); }
+
+    .card {
+      background: #fff; border-radius: var(--radius); padding: 22px;
+      box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 20px 50px -30px rgba(80,30,20,.35);
+    }
+    .night-card { background: var(--night); color: #dbe4ee; border-radius: var(--radius); padding: 22px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); }
+    .night-card h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #fff; }
+    .night-card small { color: #8597ab; font-size: 13px; }
+
+    /* timer ring */
+    .timer-demo { display: flex; align-items: center; gap: 22px; margin-top: 30px; max-width: 420px; }
+    .timer-demo svg { width: 120px; height: 120px; flex: none; }
+    .timer-demo .t { font-size: 30px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
+
+    /* dial */
+    .dial-wrap { display: grid; place-items: center; }
+    .dial-wrap svg { width: min(440px, 100%); height: auto; overflow: visible; }
+
+    /* matrix */
+    .matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 30px; max-width: 460px; }
+    .q { border-radius: 16px; padding: 14px 16px; min-height: 120px; background: var(--night); color: #dbe4ee; }
+    .q b { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .q b i { font-style: normal; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.1); }
+    .q div { font-size: 13px; color: #a9b7c6; padding: 3px 0; }
+    .q.do b { color: #ff7d8f; } .q.sc b { color: #63b6ff; } .q.de b { color: var(--delegate); } .q.el b { color: #9aa6b4; }
+    .q.do { background: linear-gradient(180deg, #2a1c27, var(--night)); }
+    .q.sc { background: linear-gradient(180deg, #172a3e, var(--night)); }
+    .q.de { background: linear-gradient(180deg, #2a2817, var(--night)); }
+
+    /* stats */
+    .stats-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-top: 48px; }
+    .stats-grid > *, .row > *, .hero-grid > *, .zones-grid > * { min-width: 0; }
+    .heat { display: grid; grid-template-columns: 34px repeat(24, minmax(0, 1fr)); gap: 3px; margin-top: 16px; }
+    .heat span { aspect-ratio: 1; border-radius: 3px; background: #26313e; transition: background .6s ease; }
+    .heat em { font-style: normal; font-size: 11px; color: #8597ab; align-self: center; }
+    .heat-axis { display: grid; grid-template-columns: 34px repeat(4, 1fr); font-size: 11px; color: #8597ab; margin-top: 6px; }
+    .bars { display: flex; align-items: flex-end; gap: 14px; height: 210px; margin-top: 20px; padding-bottom: 4px; border-bottom: 1px solid #2c3846; }
+    .bar { flex: 1; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; height: 0; transition: height 1s cubic-bezier(.2,.8,.2,1); }
+    .bar i { display: block; }
+    .bar-labels { display: flex; gap: 14px; margin-top: 8px; }
+    .bar-labels span { flex: 1; text-align: center; font-size: 11px; color: #8597ab; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 12px; color: #a9b7c6; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+    .kpi { padding: 22px; border-radius: var(--radius); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+    .kpi b { display: block; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
+    .kpi span { color: var(--ink-mute); font-size: 14px; }
+
+    /* zones */
+    .zones { padding: 110px 0; background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%); }
+    .zones-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center; }
+    .zones-grid img { border-radius: 28px; box-shadow: 0 40px 90px -40px rgba(60,20,20,.6); }
+
+    /* gallery */
+    .gallery { padding: 100px 0 110px; overflow: hidden; }
+    .gallery .wrap { margin-bottom: 40px; }
+    .strip { display: flex; gap: 20px; overflow-x: auto; padding: 0 24px 24px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+    .strip img { flex: none; width: 260px; border-radius: 22px; scroll-snap-align: center; box-shadow: 0 20px 50px -20px rgba(0,0,0,.7); }
+    @media (min-width: 1200px) { .strip { padding-left: calc((100vw - var(--max)) / 2 + 24px); } }
+
+    /* privacy */
+    .privacy { padding: 110px 0; }
+    .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+    .cards3 .card h3 { font-size: 20px; margin: 14px 0 8px; }
+    .cards3 .card p { margin: 0; color: var(--text-soft); }
+    .icon-dot { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--cream-2); color: var(--pomelo); }
+    .icon-dot svg { width: 22px; height: 22px; }
+
+    /* more */
+    .more { padding: 110px 0; background: var(--cream-2); }
+    .pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+    .card-shot { width: 100%; max-width: 340px; margin: 0 auto; border-radius: 26px; box-shadow: 0 30px 60px -30px rgba(60,20,20,.6); }
+
+    /* cta */
+    .cta { padding: 110px 0 90px; text-align: center; }
+    .cta h2 { font-size: clamp(34px, 5vw, 58px); }
+    .cta .lead { margin-left: auto; margin-right: auto; }
+    .cta .ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    footer { background: var(--cherry-0); color: var(--ink-mute); padding: 34px 0 46px; font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; align-items: center; }
+    footer a { color: var(--ink-soft); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    footer .links { display: flex; flex-wrap: wrap; gap: 22px; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.btn) { display: none; }
+      .hero-grid, .row, .zones-grid, .stats-grid { grid-template-columns: 1fr; gap: 40px; }
+      .row.flip .text { order: 0; }
+      .fan { height: 440px; }
+      .fan img { width: 210px; }
+      .fan .p2 { margin-left: -105px; }
+      .cards3, .pair, .kpis { grid-template-columns: 1fr; }
+      section.feature, .zones, .privacy, .gallery, .more { padding: 80px 0; }
+    }
+    @media (max-width: 480px) {
+      .fan { height: 360px; }
+      .fan img { width: 170px; }
+      .fan .p2 { margin-left: -85px; }
+      .brand span { display: none; }
+      .heat { gap: 2px; grid-template-columns: 30px repeat(24, minmax(0, 1fr)); }
+      .heat-axis { grid-template-columns: 30px repeat(4, 1fr); }
+      .bars, .bar-labels { gap: 6px; }
+      .night-card { padding: 18px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .bar { transition: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="header">
-    <div class="app-name">Pomelo</div>
-    <p class="tagline">Focus & Task Management</p>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/img/icon-256.png" alt="" width="32" height="32" />
+      <b>Pomelo</b><span>by Meloflow</span>
+    </a>
+    <div class="nav-links">
+      <a href="#plan">Plan</a>
+      <a href="#focus">Focus</a>
+      <a href="#stats">Stats</a>
+      <a href="#privacy">Privacy</a>
+      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6766460904">Get Pomelo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero dark">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">Day planner &amp; focus timer</p>
+      <h1>Plan the day.<br><em>Then actually do it.</em></h1>
+      <p class="lead">Pomelo puts your tasks, your time blocks and a focus timer in one calm place. Made for busy, easily distracted minds.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6766460904">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a1 1 0 0 1 1 1v10.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V3a1 1 0 0 1 1-1Zm-8 17a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+          App Store, iPhone &amp; iPad
+        </a>
+        <a class="btn btn-ghost" href="#android">Android: join the test</a>
+      </div>
+      <p class="note">Free to download. No account. No ads. No tracking.</p>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img class="p1" src="/img/blocks-phone.webp" alt="" />
+      <img class="p2" src="/img/focus-phone.webp" alt="" />
+      <img class="p3" src="/img/matrix-phone.webp" alt="" />
+    </div>
+  </div>
+</header>
+
+<div class="works">
+  <div class="wrap">
+    <p>Brings in your tasks from</p>
+    <span class="chip">Todoist</span>
+    <span class="chip">Trello</span>
+    <span class="chip">Microsoft To Do</span>
+    <span class="chip">GitHub</span>
+    <span class="chip">Apple Reminders</span>
+    <span class="chip">Your calendar</span>
+  </div>
 </div>
 
-<section>
-    <h2>About</h2>
-    <p>
-        Pomelo is a personal productivity app that combines a Pomodoro timer with
-        task management. It's designed for people who want to work with intention:
-        capture tasks, prioritise them, and stay focused one session at a time.
-    </p>
-</section>
-
-<section>
-    <h2>Features</h2>
-    <p class="features">
-        Pomodoro timer with focus and break cycles &middot;
-        Automatic time logging per session &middot;
-        Task inbox with Eisenhower prioritisation &middot;
-        Today and Tomorrow planning views &middot;
-        Reminders and Calendar integration (iOS) &middot;
-        Fully offline, no account required
-    </p>
-</section>
-
-<section>
-    <h2>Links</h2>
-    <div class="links">
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
+<!-- Blocks: the dial -->
+<section class="feature" id="plan">
+  <div class="wrap row">
+    <div class="text reveal">
+      <p class="eyebrow">Time blocks</p>
+      <h2>Draw your day<br>on a dial.</h2>
+      <p class="lead">Drag a finger around the clock to block out time for a task. Events from your calendar are already there, so you plan around real days.</p>
+      <ul class="bullets">
+        <li>A dial or a sheet, whichever you think in</li>
+        <li>See how much of the day is still free</li>
+        <li>Repeating tasks find their own place</li>
+      </ul>
     </div>
+    <div class="dial-wrap reveal">
+      <svg id="dial" viewBox="-230 -230 460 460" role="img" aria-label="A day dial with time blocks">
+        <circle r="150" fill="none" stroke="#efdccf" stroke-width="44" />
+        <g id="ticks"></g>
+        <g id="blocks"></g>
+        <line id="now" x1="0" y1="-118" x2="0" y2="-186" stroke="#e5533d" stroke-width="3" stroke-linecap="round" />
+        <text x="0" y="-14" text-anchor="middle" font-size="15" fill="#6b5550">11:00–11:50</text>
+        <text x="0" y="14" text-anchor="middle" font-size="21" font-weight="600" fill="#2a1a17">Project proposal</text>
+        <text x="0" y="40" text-anchor="middle" font-size="15" fill="#6b5550">50m</text>
+      </svg>
+    </div>
+  </div>
 </section>
 
-<section>
-    <h2>Contact</h2>
-    <p>Questions or feedback? <a href="mailto:support@pomelo.meloflow.dev">support@pomelo.meloflow.dev</a></p>
+<!-- Matrix -->
+<section class="feature" style="padding-top:0">
+  <div class="wrap row flip">
+    <div class="text reveal">
+      <p class="eyebrow">Priority matrix</p>
+      <h2>Know what<br>to do first.</h2>
+      <p class="lead">Mark a task urgent, important, or both. Pomelo sorts them into four piles, so "urgent" and "important" stop being one long list.</p>
+      <div class="matrix" aria-label="Example matrix">
+        <div class="q do"><b>Do first <i>3</i></b><div>Finish the proposal</div><div>Call the dentist</div><div>Book the flights</div></div>
+        <div class="q sc"><b>Schedule <i>2</i></b><div>Write the client report</div><div>Update the budget</div></div>
+        <div class="q de"><b>Delegate <i>2</i></b><div>Reply to Maya</div><div>Weekly review</div></div>
+        <div class="q el"><b>Eliminate <i>0</i></b><div style="opacity:.6">Drop tasks here</div></div>
+      </div>
+    </div>
+    <div class="reveal"><img class="shot" src="/img/today-phone.webp" alt="Pomelo's Today page with the day's tasks" loading="lazy" /></div>
+  </div>
 </section>
 
-<footer>&copy; 2026 Aydin G&uuml;ven. All rights reserved.</footer>
+<!-- Focus -->
+<section class="feature dark" id="focus">
+  <div class="wrap row">
+    <div class="reveal"><img class="shot" src="/img/focus-phone.webp" alt="Pomelo's focus timer at 25:00" loading="lazy" /></div>
+    <div class="text reveal">
+      <p class="eyebrow">Focus timer</p>
+      <h2>One task.<br>One timer.</h2>
+      <p class="lead">Start a Pomodoro, or an open timer that counts up, right on the task. Pomelo logs the time for you, and a Live Activity keeps it on your Lock Screen.</p>
+      <div class="timer-demo night-card">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#26313e" stroke-width="9" />
+          <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#1f9bf1" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+        </svg>
+        <div>
+          <div class="t" id="clock">25:00</div>
+          <h4>Finish the project proposal</h4>
+          <small>Focus · 2 of 4</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="feature dark" id="stats" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px">
+      <p class="eyebrow">Stats</p>
+      <h2>See when you focus best.</h2>
+      <p class="lead">Your best hours, where your time goes, and how long tasks really take compared with your plan.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="night-card reveal">
+        <h4>Your best hour is 09:00</h4>
+        <small>Focus by weekday and hour</small>
+        <div class="heat" id="heat"></div>
+        <div class="heat-axis"><span></span><span>00</span><span>06</span><span>12</span><span>18</span></div>
+      </div>
+      <div class="night-card reveal">
+        <h4>Most of your focus went to Schedule</h4>
+        <small>Focus per week, by matrix quadrant</small>
+        <div class="bars" id="bars"></div>
+        <div class="bar-labels" id="barLabels"></div>
+        <div class="legend">
+          <span style="--c:var(--do-first)">Do first</span>
+          <span style="--c:var(--schedule)">Schedule</span>
+          <span style="--c:var(--delegate)">Delegate</span>
+        </div>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi reveal"><b data-count="38" data-suffix="h">0h</b><span>focused this month</span></div>
+      <div class="kpi reveal"><b data-count="2.1" data-suffix="×" data-dec="1">0×</b><span>how long tasks take against the plan</span></div>
+      <div class="kpi reveal"><b data-count="112">0</b><span>focus sessions finished</span></div>
+    </div>
+    <p style="margin-top:18px;font-size:13px;color:var(--ink-mute)">Sample data. Your own stats stay on your phone.</p>
+  </div>
+</section>
+
+<!-- Zones -->
+<section class="zones">
+  <div class="wrap zones-grid">
+    <div class="reveal">
+      <p class="eyebrow">Zones</p>
+      <h2>Your tasks,<br>as a little city.</h2>
+      <p class="lead">Each part of your life gets its own land: work, chores, health, friends. Tap one to walk in and see what's waiting there. In dark mode, it's night and the lights come on.</p>
+    </div>
+    <img class="reveal" src="/img/ipad-zones.webp" alt="Pomelo's Zones on iPad: a small voxel city with a land for each part of life" loading="lazy" />
+  </div>
+</section>
+
+<!-- More -->
+<section class="more">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px">
+      <p class="eyebrow">And more</p>
+      <h2>Small things that keep you going.</h2>
+      <p class="lead">Goals with progress rings, tasks that repeat on their own, and ten colour palettes in light and dark, in eight languages.</p>
+    </div>
+    <div class="pair">
+      <img class="card-shot reveal" src="/img/goals.webp" alt="Big goals, small steps: goals with progress rings" loading="lazy" />
+      <img class="card-shot reveal" src="/img/repeat.webp" alt="Plan it once, it comes back: repeating tasks" loading="lazy" />
+      <img class="card-shot reveal" src="/img/themes.webp" alt="Make it yours: ten colour palettes, light and dark" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px">
+      <p class="eyebrow">Private by design</p>
+      <h2>Your plan stays on your phone.</h2>
+      <p class="lead">Pomelo has no account and no server of its own. Your tasks live on your device and only leave it if you connect a service like Todoist or Trello.</p>
+    </div>
+    <div class="cards3">
+      <div class="card reveal">
+        <div class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>No account</h3><p>Open the app and start. There's nothing to sign up for.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>On-device smarts</h3><p>On iPhones with Apple Intelligence, suggestions and brain dumps run on the phone. Your words never leave it.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><path d="M3 3l18 18"/></svg></div>
+        <h3>No tracking</h3><p>No ads, no analytics, no advertising IDs. Just anonymous crash reports. <a href="/privacy">Read the policy</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery dark">
+  <div class="wrap reveal">
+    <p class="eyebrow">A closer look</p>
+    <h2>Everything in one place.</h2>
+  </div>
+  <div class="strip" tabindex="0" aria-label="Screenshots">
+    <img src="/img/focus.webp" alt="One task. One timer." loading="lazy" />
+    <img src="/img/blocks.webp" alt="Plan on a dial." loading="lazy" />
+    <img src="/img/matrix.webp" alt="Sort in the matrix." loading="lazy" />
+    <img src="/img/today.webp" alt="Today at a glance." loading="lazy" />
+    <img src="/img/zones.webp" alt="Your tasks, as a little city." loading="lazy" />
+    <img src="/img/zone.webp" alt="Walk into a zone." loading="lazy" />
+    <img src="/img/stats.webp" alt="See when you focus best." loading="lazy" />
+    <img src="/img/goals.webp" alt="Goals." loading="lazy" />
+    <img src="/img/repeat.webp" alt="Repeating tasks." loading="lazy" />
+    <img src="/img/themes.webp" alt="Make it yours." loading="lazy" />
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta dark" id="android">
+  <div class="wrap reveal">
+    <img src="/img/icon-256.png" alt="" width="88" height="88" style="margin:0 auto 26px;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)" />
+    <h2>Start with today.</h2>
+    <p class="lead">Free to download with a free start. Then Pomelo Pro: monthly, yearly with a 7-day trial, or once for life.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6766460904">Get it on the App Store</a>
+      <a class="btn btn-ghost" href="https://groups.google.com/g/pomelo-testers">Android: join the test</a>
+    </div>
+    <p style="margin-top:18px;font-size:14px;color:var(--ink-mute)">Android is in a closed test on Google Play. Join the group, then opt in at <a href="https://play.google.com/apps/testing/com.meloflow.pomelo" style="color:var(--ink-soft)">play.google.com/apps/testing</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Meloflow</span>
+    <div class="links">
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="mailto:support@pomelo.meloflow.dev">support@pomelo.meloflow.dev</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reveal on scroll.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Day dial: 24h ticks and blocks, 0 at the top like the app.
+  const svgNS = "http://www.w3.org/2000/svg";
+  const ticks = document.getElementById("ticks");
+  for (let h = 0; h < 24; h++) {
+    const a = (h / 24) * 2 * Math.PI - Math.PI / 2;
+    const r1 = 182, r2 = h % 6 === 0 ? 196 : 190;
+    const l = document.createElementNS(svgNS, "line");
+    l.setAttribute("x1", Math.cos(a) * r1); l.setAttribute("y1", Math.sin(a) * r1);
+    l.setAttribute("x2", Math.cos(a) * r2); l.setAttribute("y2", Math.sin(a) * r2);
+    l.setAttribute("stroke", "#c9a99b"); l.setAttribute("stroke-width", h % 6 === 0 ? 2.5 : 1.5);
+    ticks.appendChild(l);
+    if (h % 6 === 0) {
+      const t = document.createElementNS(svgNS, "text");
+      t.setAttribute("x", Math.cos(a) * 212); t.setAttribute("y", Math.sin(a) * 212 + 5);
+      t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "14"); t.setAttribute("fill", "#a68f88");
+      t.textContent = h; ticks.appendChild(t);
+    }
+  }
+  const arc = (from, to) => {
+    const r = 150, a0 = (from / 24) * 2 * Math.PI - Math.PI / 2, a1 = (to / 24) * 2 * Math.PI - Math.PI / 2;
+    const large = to - from > 12 ? 1 : 0;
+    return `M ${Math.cos(a0) * r} ${Math.sin(a0) * r} A ${r} ${r} 0 ${large} 1 ${Math.cos(a1) * r} ${Math.sin(a1) * r}`;
+  };
+  const blocks = [[9, 9.25, "#8fc6f2"], [11, 11.83, "#1f9bf1"], [12.5, 13, "#f26a4f"], [14, 15.25, "#1f9bf1"], [16, 16.5, "#1f9bf1"]];
+  const g = document.getElementById("blocks");
+  const paths = blocks.map(([f, t, c]) => {
+    const p = document.createElementNS(svgNS, "path");
+    p.setAttribute("d", arc(f, t)); p.setAttribute("fill", "none"); p.setAttribute("stroke", c);
+    p.setAttribute("stroke-width", 44);
+    const len = 2 * Math.PI * 150 * ((t - f) / 24);
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = reduce ? 0 : len;
+    p.style.transition = "stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)";
+    g.appendChild(p); return p;
+  });
+  document.getElementById("now").setAttribute("transform", `rotate(${(10.6 / 24) * 360})`);
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    paths.forEach((p, i) => setTimeout(() => (p.style.strokeDashoffset = 0), 150 + i * 180));
+    o.disconnect();
+  }, { threshold: 0.3 }).observe(document.getElementById("dial"));
+
+  // Focus ring that counts down while it's on screen.
+  const ring = document.getElementById("ring"), clock = document.getElementById("clock");
+  let secs = 25 * 60, timer = null;
+  const tick = () => {
+    secs = secs <= 0 ? 25 * 60 : secs - 1;
+    clock.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
+    ring.setAttribute("stroke-dashoffset", 314.16 * (1 - secs / 1500));
+  };
+  if (!reduce) new IntersectionObserver((es) => {
+    if (es[0].isIntersecting) { if (!timer) timer = setInterval(tick, 1000); }
+    else { clearInterval(timer); timer = null; }
+  }).observe(clock);
+
+  // Heatmap: weekday x hour, sample data.
+  const heat = document.getElementById("heat");
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const cells = [];
+  ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((d, di) => {
+    const lab = document.createElement("em"); lab.textContent = d; heat.appendChild(lab);
+    for (let h = 0; h < 24; h++) {
+      const weekday = di < 5;
+      let v = 0;
+      if (weekday && (h === 9 || h === 10)) v = 0.55 + rnd() * 0.45;
+      else if (weekday && h >= 14 && h <= 16) v = 0.25 + rnd() * 0.45;
+      else if (weekday && (h === 11 || h === 13 || h === 17)) v = rnd() * 0.35;
+      else if (!weekday && h >= 10 && h <= 12) v = rnd() * 0.3;
+      if (rnd() < 0.15) v *= 0.3;
+      const c = document.createElement("span"); heat.appendChild(c); cells.push([c, v]);
+    }
+  });
+  const shade = (v) => (v < 0.05 ? "#26313e" : `rgba(31,155,241,${0.25 + v * 0.75})`);
+
+  // Stacked bars per week, hours by quadrant.
+  const weeks = [["Oct 26", 0.4, 1.1, 0.2], ["Nov 2", 0.9, 1.6, 0.3], ["Nov 9", 0.6, 2.2, 0.4], ["Nov 16", 1.4, 2.0, 0.2], ["Nov 23", 1.1, 2.6, 0.5]];
+  const max = 4.5, bars = document.getElementById("bars"), labels = document.getElementById("barLabels");
+  const barEls = weeks.map(([w, a, b, c]) => {
+    const bar = document.createElement("div"); bar.className = "bar";
+    [[a, "var(--do-first)"], [b, "var(--schedule)"], [c, "var(--delegate)"]].forEach(([v, col]) => {
+      const i = document.createElement("i"); i.style.flex = v; i.style.background = col; bar.appendChild(i);
+    });
+    bars.appendChild(bar);
+    const l = document.createElement("span"); l.textContent = w; labels.appendChild(l);
+    return [bar, ((a + b + c) / max) * 100];
+  });
+
+  const counters = document.querySelectorAll("[data-count]");
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    cells.forEach(([c, v], i) => setTimeout(() => (c.style.background = shade(v)), reduce ? 0 : i * 4));
+    barEls.forEach(([b, h], i) => setTimeout(() => (b.style.height = h + "%"), reduce ? 0 : 200 + i * 120));
+    counters.forEach((el) => {
+      const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || "";
+      if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = (to * e).toFixed(dec) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    o.disconnect();
+  }, { threshold: 0.2 }).observe(document.getElementById("stats"));
+})();
+</script>
 </body>
 </html>
