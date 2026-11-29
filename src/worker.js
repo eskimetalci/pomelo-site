@@ -1,6 +1,6 @@
 // Only /config runs here (wrangler.jsonc run_worker_first); every other path
 // is a static file from public/.
-import source from "../config/remote-config.json";
+import source from "../config/remote-config.json" with { type: "json" };
 import { cleanPlatform, cleanVersion, resolve } from "./resolve.js";
 
 export default {

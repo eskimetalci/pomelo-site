@@ -26,4 +26,4 @@ Change values in `config/remote-config.json`:
 - `overrides` apply in order, each when its `version` (without the build number) and `platform` (`ios` or `android`) match. Leave either out to match any.
 - Objects merge key by key, so an override lists only what it changes.
 
-Run `npm test` after editing it. Builds up to 0.1.1 read `app.json` instead, so a new `minVersion` goes in both for now.
+Run `npm test` after editing it (CI runs it on every pull request), and `npm run smoke` after a deploy to check the live site. Builds up to 0.1.1 read `app.json` instead, so a new `minVersion` goes in both for now.
