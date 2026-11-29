@@ -2,8 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pomelo-site",
   "compatibility_date": "2026-11-28",
+  "main": "src/worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/config"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
