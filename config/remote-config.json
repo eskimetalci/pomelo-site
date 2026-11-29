@@ -6,7 +6,8 @@
       "trello": true,
       "todoist": true,
       "microsoft_todo": true,
-      "github": true
+      "github": true,
+      "jira": true
     }
   },
   "overrides": []
