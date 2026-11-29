@@ -1,0 +1,26 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4Y6KFQQWHW.com.meloflow.pomelo",
+          "4Y6KFQQWHW.com.meloflow.pomelo.staging",
+          "4Y6KFQQWHW.com.meloflow.pomelo.dev"
+        ],
+        "components": [
+          {
+            "/": "/jira/callback*",
+            "comment": "Jira sign-in returns here"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "4Y6KFQQWHW.com.meloflow.pomelo",
+      "4Y6KFQQWHW.com.meloflow.pomelo.staging",
+      "4Y6KFQQWHW.com.meloflow.pomelo.dev"
+    ]
+  }
+}
