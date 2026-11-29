@@ -10,3 +10,9 @@
 
 /.well-known/microsoft-identity-association.json
   Content-Type: application/json
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+
+/.well-known/assetlinks.json
+  Content-Type: application/json
