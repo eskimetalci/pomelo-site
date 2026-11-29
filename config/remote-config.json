@@ -1,0 +1,13 @@
+{
+  "defaults": {
+    "minVersion": "0.0.1",
+    "githubAppSlug": "pomelo-app",
+    "sources": {
+      "trello": true,
+      "todoist": true,
+      "microsoft_todo": true,
+      "github": true
+    }
+  },
+  "overrides": []
+}
