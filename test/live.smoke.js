@@ -16,8 +16,17 @@ test("the live /config answers JSON with the app's keys", async () => {
 });
 
 test("the static site still serves around it", async () => {
-  for (const path of ["/", "/privacy", "/app.json", "/.well-known/apple-app-site-association"]) {
+  for (const path of ["/", "/privacy", "/app.json", "/.well-known/apple-app-site-association", "/jira/callback", "/trello/callback", "/todoist/callback"]) {
     const response = await fetch(`${base}${path}`);
     assert.equal(response.status, 200, path);
+  }
+});
+
+test("every sign-in callback opens the app", async () => {
+  const response = await fetch(`${base}/.well-known/apple-app-site-association`);
+  const aasa = await response.json();
+  const paths = aasa.applinks.details.flatMap((d) => d.components.map((c) => c["/"]));
+  for (const source of ["jira", "trello", "todoist"]) {
+    assert.ok(paths.includes(`/${source}/callback*`), source);
   }
 });

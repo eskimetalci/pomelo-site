@@ -11,6 +11,14 @@
           {
             "/": "/jira/callback*",
             "comment": "Jira sign-in returns here"
+          },
+          {
+            "/": "/trello/callback*",
+            "comment": "Trello sign-in returns here"
+          },
+          {
+            "/": "/todoist/callback*",
+            "comment": "Todoist sign-in returns here"
           }
         ]
       }
