@@ -22,6 +22,14 @@ export function cleanVersion(raw) {
   return VERSION.test(v) ? v : null;
 }
 
+/** The X-Pomelo-Version header (like 0.1.2+154), kept with its build number, or null when it isn't one. */
+export function cleanAppVersion(raw) {
+  const [v, build, ...rest] = (raw ?? "").trim().split("+");
+  if (rest.length > 0 || !VERSION.test(v)) return null;
+  if (build === undefined) return v;
+  return /^\d{1,9}$/.test(build) ? `${v}+${build}` : null;
+}
+
 export function cleanPlatform(raw) {
   const p = (raw ?? "").trim().toLowerCase();
   return PLATFORMS.has(p) ? p : null;

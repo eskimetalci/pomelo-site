@@ -6,7 +6,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/config", "/jira/token"],
+    "run_worker_first": ["/config", "/jira/token", "/v1/config", "/v1/jira/token"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
