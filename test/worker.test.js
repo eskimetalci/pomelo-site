@@ -52,7 +52,7 @@ test("every other path is a static file", async () => {
   assert.deepEqual(assets.asked, ["/privacy", "/config/remote-config.json"]);
 });
 
-test("/v1/config and /v1/jira/token reach the Worker; other /v1 paths stay static", async () => {
+test("/v1/config reaches the Worker; other /v1 paths stay static", async () => {
   const a = await get("/v1/config?version=0.1.2&platform=ios");
   const b = await get("/config?version=0.1.2&platform=ios");
   assert.deepEqual(await a.json(), await b.json());
