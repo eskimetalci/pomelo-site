@@ -38,7 +38,7 @@
 <main class="doc">
 <p class="eyebrow">Privacy</p>
 <h1 style="font-size:clamp(36px,5vw,52px);letter-spacing:-0.03em">Privacy Policy</h1>
-<p class="subtitle">Last updated: November 2026</p>
+<p class="subtitle">Last updated: December 2026</p>
 
 <p>Pomelo is a personal productivity app built for individuals who want to manage their tasks and
     focus sessions. Your privacy is important to us.</p>
@@ -133,6 +133,32 @@
             href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
             rel="noopener" target="_blank">docs.github.com</a>.</p>
 
+<h2>Jira</h2>
+<p>If you connect Jira, Pomelo talks to Jira (Atlassian) from your device. Pomelo:</p>
+<ul>
+    <li>Reads the projects you choose, and the open issues in them, by default only those assigned to
+        you: summary, description, status, due date, priority, labels, its key, its parent's title,
+        and link</li>
+    <li>Reads an issue's details and comments, and its parent's, when you open them, and doesn't
+        keep them. The names of the reporter and of comment authors are shown then and never
+        stored</li>
+    <li>Asks Jira who you are only to find the issues assigned to you, and doesn't keep it</li>
+    <li>Sends back only status changes, when you finish or move a task, if you leave that switched
+        on, and the time you spend on an issue as a worklog, when you tap Send or turn on sending it
+        automatically</li>
+    <li>Never comments on, creates or edits issues</li>
+    <li>Stores the tasks it imports on your device, like any other task</li>
+    <li>Keeps your Jira sign-in in the iOS Keychain on this device only</li>
+</ul>
+<p>Atlassian asks for the app's secret when Pomelo signs in and when it renews that sign-in. A secret
+    can't be kept safely inside an app, so those two requests pass through our server at
+    pomelo.meloflow.dev, which adds the secret and hands Atlassian's answer straight back. It stores
+    and logs nothing. Everything else goes directly between your device and Jira.</p>
+<p>Disconnecting deletes the sign-in from your device. Imported tasks stay, and stop syncing. To
+    remove Pomelo's access completely, remove it under Connected apps in your Atlassian account.
+    Atlassian's own privacy policy is at <a href="https://www.atlassian.com/legal/privacy-policy"
+                                            rel="noopener" target="_blank">atlassian.com/legal/privacy-policy</a>.</p>
+
 <h2>Purchases (RevenueCat)</h2>
 <p>Subscriptions and the lifetime purchase are paid through Apple. We never see your payment
     details. Pomelo uses <a href="https://www.revenuecat.com" rel="noopener"
@@ -159,7 +185,7 @@
     to us through Sentry. We use them only to read and answer your feedback.</p>
 
 <h2>Third-Party Services</h2>
-<p>Pomelo uses Sentry, RevenueCat, and Trello, Todoist, Microsoft To Do or GitHub if you connect them. No analytics platforms,
+<p>Pomelo uses Sentry, RevenueCat, and Trello, Todoist, Microsoft To Do, GitHub or Jira if you connect them. No analytics platforms,
     advertising networks, or data brokers are used. Sentry's privacy policy is available at <a
             href="https://sentry.io/privacy/" rel="noopener" target="_blank">sentry.io/privacy</a>.
 </p>

@@ -1,0 +1,10 @@
+{
+  "client_id": "https://pomelo.meloflow.dev/todoist/client.json",
+  "client_name": "Pomelo",
+  "client_uri": "https://pomelo.meloflow.dev/",
+  "redirect_uris": ["https://pomelo.meloflow.dev/todoist/callback"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "scope": "data:read_write"
+}
