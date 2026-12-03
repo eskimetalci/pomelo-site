@@ -32,6 +32,10 @@ Run `npm test` after editing it (CI runs it on every pull request), and `npm run
 
 Builds already installed can never be updated, so what they send to the Worker and what they get back is a frozen contract. Contract v1 is `GET /config?version=&platform=` and `POST /jira/token`. Each is also served at `/v1/config` and `/v1/jira/token`, identically; the unversioned paths keep working forever. Both are listed in `run_worker_first` in `wrangler.jsonc`.
 
+Pomelo on the web (the app repo's ADR 0028) is served from this origin, so it calls both without CORS. Only the local dev server, `http://localhost:8123`, gets CORS headers and preflight answers (`src/cors.js`); every other origin's preflight gets a 403.
+
+The Trello, Todoist and Jira callback pages load `oauth-return.js`, which hands the sign-in address to the Pomelo web tab through `localStorage` (the key `flutter-web-auth-2`) and closes the sign-in tab. The apps catch the address before the page loads, so it only runs in a browser.
+
 `test/contract.test.js` pins the accepted request fields, response fields and status codes of v1 on both paths. A change that breaks it needs a new `/v2` path (added to `run_worker_first`, with its own contract test); v1 stays as it is. Never edit a v1 expectation to make a change pass.
 
 Builds may send an optional `X-Pomelo-Version` header (like `0.1.2+154`). The Worker cleans it but doesn't act on it or log it yet. Never log request bodies, tokens or secrets.
