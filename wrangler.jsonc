@@ -6,10 +6,14 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/config", "/jira/token", "/v1/config", "/v1/jira/token"],
+    "run_worker_first": ["/config", "/jira/token", "/v1/config", "/v1/jira/token", "/app", "/app/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // Pomelo on the web: the app repo deploys its build as pomelo-web, and
+  // src/app.js hands /app and /app/* to it. pomelo-web has to exist before
+  // this deploys.
+  "services": [{ "binding": "WEB", "service": "pomelo-web" }],
   "previews": {},
   "routes": [
     { "pattern": "pomelo.meloflow.dev", "custom_domain": true }
