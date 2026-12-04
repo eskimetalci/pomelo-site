@@ -1,8 +1,10 @@
-// Only /config, /jira/token and their /v1 aliases run here (wrangler.jsonc
-// run_worker_first); every other path is a static file from public/. /v1 is
+// Only /config, /jira/token, their /v1 aliases and the web app at /app run
+// here (wrangler.jsonc run_worker_first); every other path is a static file
+// from public/. /v1 is
 // the contract shipped builds rely on (test/contract.test.js); the unversioned
 // paths stay as aliases forever.
 import source from "../config/remote-config.json" with { type: "json" };
+import { app, isAppPath } from "./app.js";
 import { preflight, withCors } from "./cors.js";
 import { JIRA_TOKEN_PATH, jiraToken } from "./jira-token.js";
 import { cleanAppVersion, cleanPlatform, cleanVersion, resolve } from "./resolve.js";
@@ -10,6 +12,7 @@ import { cleanAppVersion, cleanPlatform, cleanVersion, resolve } from "./resolve
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (isAppPath(url.pathname)) return app(request, env);
     const path = url.pathname.startsWith("/v1/") ? url.pathname.slice(3) : url.pathname;
     // The app's own version, from X-Pomelo-Version. Cleaned, not acted on yet,
     // and never logged: nothing here writes logs.

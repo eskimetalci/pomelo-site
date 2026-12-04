@@ -32,6 +32,8 @@ Run `npm test` after editing it (CI runs it on every pull request), and `npm run
 
 Builds already installed can never be updated, so what they send to the Worker and what they get back is a frozen contract. Contract v1 is `GET /config?version=&platform=` and `POST /jira/token`. Each is also served at `/v1/config` and `/v1/jira/token`, identically; the unversioned paths keep working forever. Both are listed in `run_worker_first` in `wrangler.jsonc`.
 
+Pomelo on the web lives at `/app/`. Its build is a separate assets-only Worker, `pomelo-web`, deployed by the app repo's CI (its `docs/web-hosting.md`). `/app` and `/app/*` run this Worker first, which hands them to `pomelo-web` through the `WEB` service binding unchanged and adds the app's Content-Security-Policy (`src/app.js`, tested in `test/app.test.js`). `pomelo-web` must exist before this repo deploys with the binding.
+
 Pomelo on the web (the app repo's ADR 0028) is served from this origin, so it calls both without CORS. Only the local dev server, `http://localhost:8123`, gets CORS headers and preflight answers (`src/cors.js`); every other origin's preflight gets a 403.
 
 The Trello, Todoist and Jira callback pages load `oauth-return.js`, which hands the sign-in address to the Pomelo web tab through `localStorage` (the key `flutter-web-auth-2`) and closes the sign-in tab. The apps catch the address before the page loads, so it only runs in a browser.
