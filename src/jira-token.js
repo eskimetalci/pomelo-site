@@ -6,34 +6,11 @@
 //
 // Both values are Worker secrets: JIRA_CLIENT_ID and JIRA_CLIENT_SECRET.
 
+import { fieldsOf, json, passOn, refuse, text } from "./http.js";
+
 export const JIRA_TOKEN_PATH = "/jira/token";
 export const ATLASSIAN_TOKEN_URL = "https://auth.atlassian.com/oauth/token";
 export const JIRA_CALLBACK = "https://pomelo.meloflow.dev/jira/callback";
-
-const json = (status, body, headers = {}) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers },
-  });
-
-const refuse = (status, description, headers) =>
-  json(status, { error: "invalid_request", error_description: description }, headers);
-
-/// The request's fields, sent as JSON or as a form.
-async function fieldsOf(request) {
-  const type = request.headers.get("content-type") ?? "";
-  try {
-    if (type.includes("application/x-www-form-urlencoded")) {
-      return Object.fromEntries(new URLSearchParams(await request.text()));
-    }
-    const body = await request.json();
-    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
-  } catch {
-    return null;
-  }
-}
-
-const text = (value) => (typeof value === "string" && value.length > 0 ? value : null);
 
 export async function jiraToken(request, env, fetchImpl = fetch) {
   if (request.method !== "POST") {
@@ -80,11 +57,5 @@ export async function jiraToken(request, env, fetchImpl = fetch) {
   } catch {
     return json(502, { error: "temporarily_unavailable", error_description: "Atlassian unreachable" });
   }
-  return new Response(answer.body, {
-    status: answer.status,
-    headers: {
-      "Content-Type": answer.headers.get("content-type") ?? "application/json",
-      "Cache-Control": "no-store",
-    },
-  });
+  return passOn(answer);
 }

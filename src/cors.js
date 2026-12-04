@@ -1,6 +1,6 @@
 // Pomelo on the web is served from this origin (pomelo.meloflow.dev/app,
-// docs/adr/0028 in the app's repo), so it calls /config and /jira/token
-// without CORS. While it's being built it runs from `flutter run -d
+// docs/adr/0028 in the app's repo), so it calls /config and the token
+// routes without CORS. While it's being built it runs from `flutter run -d
 // web-server --web-port 8123`, and only that origin is let in from outside.
 
 export const DEV_ORIGINS = new Set(["http://localhost:8123"]);

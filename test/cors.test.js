@@ -1,4 +1,4 @@
-// CORS: only the local dev server may call /config and /jira/token from
+// CORS: only the local dev server may call /config and the token routes from
 // another origin; the web app itself is served from this origin.
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -18,7 +18,11 @@ const request = (path, { method = "GET", origin } = {}) =>
       : {},
   });
 
-for (const path of ["/config", "/v1/config", "/jira/token", "/v1/jira/token"]) {
+for (const path of [
+  "/config", "/v1/config", "/jira/token", "/v1/jira/token",
+  "/github/device/code", "/github/device/token", "/google/token",
+  "/v1/github/device/code", "/v1/github/device/token", "/v1/google/token",
+]) {
   test(`${path} answers the dev server's preflight`, async () => {
     const response = await worker.fetch(
       request(path, { method: "OPTIONS", origin: "http://localhost:8123" }),
