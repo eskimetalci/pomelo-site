@@ -1,2 +1,5 @@
 /support /contact 301
 /support.html /contact 301
+# The web demo, a short address for links and posts.
+/try /app/ 302
+/try/ /app/ 302
