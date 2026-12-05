@@ -73,6 +73,12 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .btn-ghost:hover { background: rgba(255,255,255,.06); }
 .btn-sm { padding: 9px 16px; font-size: 14px; }
 .btn svg { width: 18px; height: 18px; }
+/* The stores' own badges, as Apple and Google supply them: never recoloured
+   or resized apart from each other, the same height side by side. */
+.store-badge { display: inline-flex; border-radius: 9px; transition: transform .15s ease; }
+.store-badge img { display: block; height: 48px; width: auto; }
+.store-badge:hover { transform: translateY(-1px); }
+.store-badge:focus-visible { outline: 2px solid var(--pomelo); outline-offset: 3px; }
 
 /* ---------- hero ---------- */
 .dark { background: radial-gradient(120% 80% at 70% 0%, var(--cherry-3) 0%, var(--cherry-2) 35%, var(--cherry-1) 70%, var(--cherry-0) 100%); color: var(--ink); }
@@ -81,7 +87,7 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
 .hero h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.035em; }
 .hero h1 em { font-style: normal; color: var(--pomelo-2); }
-.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
 .hero .note { margin-top: 18px; font-size: 14px; color: var(--ink-mute); }
 .fan { position: relative; height: 600px; }
 .fan img {
@@ -189,7 +195,7 @@ section.feature { padding: 110px 0; }
 .cta { padding: 110px 0 90px; text-align: center; }
 .cta h2 { font-size: clamp(34px, 5vw, 58px); }
 .cta .lead { margin-left: auto; margin-right: auto; }
-.cta .ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.cta .ctas { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
 /* reveal */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
