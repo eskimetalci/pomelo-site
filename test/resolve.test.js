@@ -54,6 +54,7 @@ test("the build number is dropped, and junk is no version", () => {
   assert.equal(cleanVersion("latest"), null);
   assert.equal(cleanVersion(null), null);
   assert.equal(cleanPlatform("iOS"), "ios");
+  assert.equal(cleanPlatform("web"), "web");
   assert.equal(cleanPlatform("windows"), null);
 });
 

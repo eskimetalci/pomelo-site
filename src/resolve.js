@@ -3,7 +3,8 @@
 // order. Objects merge key by key; anything else replaces.
 
 const VERSION = /^\d+(\.\d+){0,3}$/;
-const PLATFORMS = new Set(["ios", "android"]);
+// "web" is the browser version at /app/ (ADR 0028 in the app repo).
+const PLATFORMS = new Set(["ios", "android", "web"]);
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 

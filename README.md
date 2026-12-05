@@ -23,7 +23,7 @@ Home, The Pitch, How it works, Pricing, FAQ, Contact and Privacy share `public/s
 Change values in `config/remote-config.json`:
 
 - `defaults` apply to every build.
-- `overrides` apply in order, each when its `version` (without the build number) and `platform` (`ios` or `android`) match. Leave either out to match any.
+- `overrides` apply in order, each when its `version` (without the build number) and `platform` (`ios`, `android` or `web`) match. Leave either out to match any.
 - Objects merge key by key, so an override lists only what it changes.
 
 Run `npm test` after editing it (CI runs it on every pull request), and `npm run smoke` after a deploy to check the live site. Builds up to 0.1.1 read `app.json` instead, so a new `minVersion` goes in both for now.
