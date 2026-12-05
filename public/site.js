@@ -20,6 +20,13 @@
     if (path === here) a.setAttribute("aria-current", "page");
   });
 
+  // On Android, the nav's "Get Pomelo" opens Google Play instead of the App Store.
+  if (/Android/i.test(navigator.userAgent)) {
+    document.querySelectorAll('.topnav a[href^="https://apps.apple.com/"]').forEach((a) => {
+      a.href = "https://play.google.com/store/apps/details?id=com.meloflow.pomelo";
+    });
+  }
+
   const items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("in")); return; }
   const io = new IntersectionObserver((entries) => {
